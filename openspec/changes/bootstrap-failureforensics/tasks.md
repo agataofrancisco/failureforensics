@@ -2,19 +2,19 @@
 
 ## 0. Fundações
 
-- [ ] 0.1 Criar a estrutura `src/failureforensics/`, `tests/`, `frontend/`, `docs/learn/`, `targets/`, `datasets/faults/`; verificar com `git status`
-- [ ] 0.2 Confirmar e fixar versões em `pyproject.toml` (FastAPI, Pydantic v2, SQLAlchemy, httpx, pytest, Ruff, opentelemetry-sdk); `Settings`, `.env.example`, `/health`, autenticação demo com papéis; verificar que `ruff check` e `pytest` passam
-- [ ] 0.3 Escrever `docs/learn/00-visao-geral.md` com o diagrama do pipeline; verificar que corresponde aos módulos
-- [ ] 0.4 Criar os mini-alvos `targets/minirag`, `targets/miniagent` e `targets/minigateway` em modo mock determinístico, com pontos de injecção de falhas; verificar que cada um corre um pedido de exemplo
+- [x] 0.1 Criar a estrutura `src/failureforensics/`, `tests/`, `frontend/`, `docs/learn/`, `targets/`, `datasets/faults/`; verificar com `git status`
+- [x] 0.2 Confirmar e fixar versões em `pyproject.toml` (FastAPI, Pydantic v2, SQLAlchemy, httpx, pytest, Ruff, opentelemetry-sdk); `Settings`, `.env.example`, `/health`, autenticação demo com papéis; verificar que `ruff check` e `pytest` passam
+- [x] 0.3 Escrever `docs/learn/00-visao-geral.md` com o diagrama do pipeline; verificar que corresponde aos módulos
+- [x] 0.4 Criar os mini-alvos `targets/minirag`, `targets/miniagent` e `targets/minigateway` em modo mock determinístico, com pontos de injecção de falhas; verificar que cada um corre um pedido de exemplo
 
 
 ## 1. Ingestão e instrumentação
 
-- [ ] 1.1 Implementar o modelo de span, a persistência e o mapeamento semântico YAML; verificar com teste de convenções diferentes → mesmo `kind`
-- [ ] 1.2 Implementar a redacção (segredos, PII, allowlist) antes de qualquer escrita; verificar com testes de `Bearer sk-...`, email, IBAN e casos adversariais
-- [ ] 1.3 Implementar `POST /traces/import` (OTLP JSON e formato simples, `incomplete_trace`); verificar com fixtures
-- [ ] 1.4 Implementar o SDK de instrumentação e aplicá-lo aos mini-alvos (RAG, ferramentas, routing); verificar que o mini RAG produz os spans e atributos esperados
-- [ ] 1.5 Escrever `docs/learn/01` a `03`; verificar com traces reais dos mini-alvos
+- [x] 1.1 Implementar o modelo de span, a persistência e o mapeamento semântico YAML; verificar com teste de convenções diferentes → mesmo `kind`
+- [x] 1.2 Implementar a redacção (segredos, PII, allowlist) antes de qualquer escrita; verificar com testes de `Bearer sk-...`, email, IBAN e casos adversariais
+- [x] 1.3 Implementar `POST /traces/import` (OTLP JSON e formato simples, `incomplete_trace`); verificar com fixtures
+- [x] 1.4 Implementar o SDK de instrumentação e aplicá-lo aos mini-alvos (RAG, ferramentas, routing); verificar que o mini RAG produz os spans e atributos esperados
+- [x] 1.5 Escrever `docs/learn/01` a `03`; verificar com traces reais dos mini-alvos
 
 ## 2. Detecção
 

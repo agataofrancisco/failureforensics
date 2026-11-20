@@ -1,0 +1,12 @@
+# Mapeamento configurável: tipo semântico interno -> nomes de span usados por outros sistemas.
+# A resolução é case-insensitive. Um atributo `ff.kind` explícito tem sempre prioridade.
+kinds:
+  ingest: [ingest, index, indexing, embed_documents]
+  retrieve: [retrieve, retrieval, vector_search, vector.search, search_docs_index]
+  rerank: [rerank, reranker, rerank_chunks]
+  generate: [generate, llm_call, chat, completion, provider.call]
+  verify: [verify, citation_check, grounding_check]
+  tool_call: [tool_call, tool, tool.invoke, function_call]
+  approval: [approval, human_approval, approval_request]
+  route: [route, routing, model_router]
+  fallback: [fallback, failover, retry_with_fallback]

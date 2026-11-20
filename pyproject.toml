@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "failureforensics"
+version = "0.1.0"
+description = "Importa traces de aplicações de IA, detecta falhas por regras auditáveis e permite reproduzir incidentes em sandbox."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "sqlalchemy==2.1.9",
+    "httpx==0.28.1",
+    "uvicorn==0.54.0",
+    "pyyaml==6.0.3",
+    "opentelemetry-api==1.45.2",
+    "opentelemetry-sdk==1.45.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[project.scripts]
+failureforensics = "failureforensics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["failureforensics*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["frontend", "data", "runtime", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI usa Depends()/Header() em valores por omissão (idioma do framework).
+"src/failureforensics/api/*.py" = ["B008"]
