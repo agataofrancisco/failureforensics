@@ -12,6 +12,7 @@ from pathlib import Path
 
 from failureforensics.config import get_settings
 from failureforensics.db import make_engine, make_session_factory
+from failureforensics.incidents.service import hook_for
 from failureforensics.ingest.importer import import_payload
 from failureforensics.ingest.types import IngestError
 from failureforensics.semantic import load_semantic_map
@@ -52,6 +53,7 @@ def cmd_import(args: argparse.Namespace) -> int:
             payload,
             source="cli",
             semantic_map=load_semantic_map(settings.semantic_map_path),
+            after_persist=hook_for(settings),
         )
     except IngestError as exc:
         print(json.dumps({"errors": exc.errors}, ensure_ascii=False, indent=2), file=sys.stderr)

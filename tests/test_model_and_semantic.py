@@ -65,3 +65,10 @@ def test_cycles_are_broken_without_hanging() -> None:
     assert [s.span_id for s in view.roots()] == ["a"]
     assert view.by_id()["a"].orphan is True
     assert view.by_id()["b"].depth == 1
+
+
+def test_zero_duration_span_sorts_before_sibling_starting_same_instant() -> None:
+    route = _span("zz-route", None, start=5, end=5, kind="route")
+    call = _span("aa-call", None, start=5, end=9, kind="generate")
+    view = build_trace("t1", [call, route])
+    assert [s.span_id for s in view.spans] == ["zz-route", "aa-call"]

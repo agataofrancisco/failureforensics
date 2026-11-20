@@ -84,7 +84,9 @@ def build_trace(
 
     Pai inexistente ou ciclo: o span passa a raiz marcada como órfão (`orphan=True`).
     """
-    items = sorted(spans, key=lambda s: (s.start_ns, s.span_id))
+    # Ordem temporal; desempate pelo fim. Um route de duração zero fica antes do
+    # irmão que começa no mesmo instante (ver docs/learn/06-falhas-aninhadas.md).
+    items = sorted(spans, key=lambda s: (s.start_ns, s.end_ns, s.span_id))
     ids = {s.span_id for s in items}
     parents: dict[str, str | None] = {}
     orphan_ids: set[str] = set()

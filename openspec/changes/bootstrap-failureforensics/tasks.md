@@ -18,10 +18,10 @@
 
 ## 2. Detecção
 
-- [ ] 2.1 Implementar o motor de regras versionado e as 10 regras da taxonomia com evidence score; verificar com um trace golden por regra
-- [ ] 2.2 Implementar os diagnósticos (observação, hipótese, método, check, replay_id) e a ordenação de falhas aninhadas; verificar com o teste rate_limit→fallback→timeout
-- [ ] 2.3 Implementar o resumo opcional por LLM com validação de referências; verificar com teste de span inexistente → `invalid_reference`
-- [ ] 2.4 Escrever `docs/learn/04` a `06`; verificar que os exemplos vêm dos testes
+- [x] 2.1 Implementar o motor de regras versionado e as 10 regras da taxonomia com evidence score; verificar com um trace golden por regra
+- [x] 2.2 Implementar os diagnósticos (observação, hipótese, método, check, replay_id) e a ordenação de falhas aninhadas; verificar com o teste rate_limit→fallback→timeout
+- [x] 2.3 Implementar o resumo opcional por LLM com validação de referências; verificar com teste de span inexistente → `invalid_reference`
+- [x] 2.4 Escrever `docs/learn/04` a `06`; verificar que os exemplos vêm dos testes
 
 ## 3. Incidentes e replay
 

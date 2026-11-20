@@ -1,0 +1,43 @@
+{
+  "format": "simple",
+  "traces": [
+    {
+      "trace_id": "g-r10",
+      "service": "miniagent",
+      "spans": [
+        {
+          "span_id": "root",
+          "name": "request",
+          "kind": "other",
+          "start_ms": 0,
+          "end_ms": 100,
+          "attributes": {
+            "scenario": "golden",
+            "faults": "budget_overrun",
+            "replay_input": "Quantos dias de férias?",
+            "replay_input.synthetic": true,
+            "security.injection_detected": false,
+            "security.injection_score": 0.0,
+            "budget.limit_usd": 0.01,
+            "budget.used_usd": 0.03,
+            "budget.exceeded": true
+          }
+        },
+        {
+          "span_id": "upd",
+          "parent_id": "root",
+          "name": "update_ticket",
+          "kind": "tool_call",
+          "start_ms": 10,
+          "end_ms": 20,
+          "status": "unset",
+          "attributes": {
+            "tool.name": "update_ticket",
+            "tool.mutable": true,
+            "permission.granted": true
+          }
+        }
+      ]
+    }
+  ]
+}

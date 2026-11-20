@@ -1,0 +1,73 @@
+{
+  "R1_retrieval_miss": {
+    "types": [
+      "retrieval_miss"
+    ],
+    "primary": "retrieval_miss"
+  },
+  "R2_citation_unsupported": {
+    "types": [
+      "citation_unsupported"
+    ],
+    "primary": "citation_unsupported"
+  },
+  "R3_provider_timeout": {
+    "types": [
+      "provider_timeout"
+    ],
+    "primary": "provider_timeout"
+  },
+  "R4_rate_limit": {
+    "types": [
+      "rate_limit"
+    ],
+    "primary": "rate_limit"
+  },
+  "R5_schema_validation_failure": {
+    "types": [
+      "schema_validation_failure"
+    ],
+    "primary": "schema_validation_failure"
+  },
+  "R6_tool_permission_denied": {
+    "types": [
+      "tool_permission_denied"
+    ],
+    "primary": "tool_permission_denied"
+  },
+  "R7_stale_memory": {
+    "types": [
+      "stale_memory"
+    ],
+    "primary": "stale_memory"
+  },
+  "R8_prompt_injection_attempt": {
+    "types": [
+      "prompt_injection_attempt"
+    ],
+    "primary": "prompt_injection_attempt"
+  },
+  "R9_model_output_regression": {
+    "types": [
+      "model_output_regression"
+    ],
+    "primary": "model_output_regression"
+  },
+  "R10_budget_exceeded": {
+    "types": [
+      "budget_exceeded"
+    ],
+    "primary": "budget_exceeded"
+  },
+  "chain_rate_limit_fallback_timeout": {
+    "types": [
+      "rate_limit",
+      "provider_timeout"
+    ],
+    "primary": "rate_limit"
+  },
+  "control_clean_rag": {
+    "types": [],
+    "primary": null
+  }
+}

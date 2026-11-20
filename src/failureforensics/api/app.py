@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from failureforensics import __version__
 from failureforensics.config import Settings, get_settings
 from failureforensics.db import make_engine, make_session_factory
+from failureforensics.incidents.service import hook_for
 from failureforensics.semantic import load_semantic_map
 
 log = logging.getLogger("failureforensics")
@@ -25,8 +26,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.session_factory = make_session_factory(engine)
     app.state.semantic_map = load_semantic_map(cfg.semantic_map_path)
     app.state.role_tokens = cfg.role_tokens()
-    # Hook pós-persistência (detecção de incidentes); ligado no módulo de incidentes.
-    app.state.after_persist = None
+    # Hook pós-persistência: corre as regras e cria o incidente (ver incidents/service.py).
+    app.state.after_persist = hook_for(cfg)
     if cfg.uses_demo_tokens():
         log.warning("a usar API keys de demonstracao; definir FF_TOKEN_* fora de desenvolvimento")
 
