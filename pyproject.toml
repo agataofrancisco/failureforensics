@@ -51,3 +51,6 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 "src/failureforensics/api/*.py" = ["B008"]
 # Mensagens de hipótese e verificação são prosa em pt-PT; uma linha por mensagem é mais legível.
 "src/failureforensics/rules/catalog.py" = ["E501"]
+# Relatório Markdown: linhas de tabela e prosa em pt-PT.
+"src/failureforensics/evaluation/report.py" = ["E501"]
+"tests/test_evaluation.py" = ["E501"]

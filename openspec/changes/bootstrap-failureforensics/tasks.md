@@ -33,10 +33,10 @@
 
 ## 4. Avaliação
 
-- [ ] 4.1 Criar a suite de fault injection (≥8 cenários incluindo incompletos, redigidos, adversariais e aninhados) com labels e um subconjunto "não visto"; verificar a geração
-- [ ] 4.2 Implementar o runner (precisão/recall por tipo, FP, % reproduzidos, exactidão de localização, tempo de laboratório); verificar o relatório com metadados
-- [ ] 4.3 Correr a avaliação e documentar os diagnósticos correctos e incorrectos; verificar que os números vêm da run
-- [ ] 4.4 Escrever `docs/learn/08-metricas-de-diagnostico.md`, o compose opcional com Phoenix; verificar a consistência
+- [x] 4.1 Criar a suite de fault injection (≥8 cenários incluindo incompletos, redigidos, adversariais e aninhados) com labels e um subconjunto "não visto"; verificar a geração
+- [x] 4.2 Implementar o runner (precisão/recall por tipo, FP, % reproduzidos, exactidão de localização, tempo de laboratório); verificar o relatório com metadados
+- [x] 4.3 Correr a avaliação e documentar os diagnósticos correctos e incorrectos; verificar que os números vêm da run
+- [x] 4.4 Escrever `docs/learn/08-metricas-de-diagnostico.md`, o compose opcional com Phoenix; verificar a consistência
 
 ## 5. Entrega
 

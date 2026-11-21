@@ -28,6 +28,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     imp = sub.add_parser("import", help="importa um ficheiro OTLP JSON ou simple")
     imp.add_argument("file", type=Path)
+
+    ev = sub.add_parser("eval", help="corre a suite de fault injection e escreve o relatório")
+    ev.add_argument("--out", type=Path, default=Path("docs/evaluation"))
+    ev.add_argument("--workdir", type=Path, default=Path("runtime/eval"))
     return parser
 
 
@@ -64,7 +68,26 @@ def cmd_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval(args: argparse.Namespace) -> int:
+    from failureforensics.evaluation.runner import run_evaluation
+
+    result = run_evaluation(args.out, args.workdir)
+    metrics = result["metrics"]
+    print(
+        json.dumps(
+            {
+                "cases": metrics["cases_total"],
+                "errors": metrics["cases_errors"],
+                "fp_rate": metrics["false_positive_rate"],
+                "localization": metrics["localization_accuracy"],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    handlers = {"serve": cmd_serve, "import": cmd_import}
+    handlers = {"serve": cmd_serve, "import": cmd_import, "eval": cmd_eval}
     return handlers[args.command](args)

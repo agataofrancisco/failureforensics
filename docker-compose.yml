@@ -1,0 +1,28 @@
+# Compose opcional: API + collector OTel + Phoenix para visualização.
+# NÃO TESTADO LOCALMENTE (sem Docker neste ambiente). As tags de imagem devem ser verificadas antes de uso.
+services:
+  api:
+    build: .
+    environment:
+      FF_DATABASE_URL: sqlite:////app/data/failureforensics.db
+      FF_TOKEN_VIEWER: ${FF_TOKEN_VIEWER:?definir FF_TOKEN_VIEWER}
+      FF_TOKEN_ANALYST: ${FF_TOKEN_ANALYST:?definir FF_TOKEN_ANALYST}
+      FF_TOKEN_ADMIN: ${FF_TOKEN_ADMIN:?definir FF_TOKEN_ADMIN}
+    volumes:
+      - ff-data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest  # TODO: fixar versão verificada
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./deploy/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+  phoenix:
+    image: arizephoenix/phoenix:latest  # TODO: fixar versão verificada
+    ports:
+      - "127.0.0.1:6006:6006"
+volumes:
+  ff-data: {}
