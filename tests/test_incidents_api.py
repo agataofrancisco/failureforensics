@@ -232,3 +232,22 @@ def test_gateway_run_detail_is_consistent(client: TestClient) -> None:
     created = import_run(client, run)
     detail = client.get(f"/incidents/{created['incident_id']}", headers=auth("viewer")).json()
     assert [d["type"] for d in detail["diagnoses"]] == ["rate_limit", "provider_timeout"]
+
+
+def test_replay_with_invalid_stored_faults_is_refused_not_crashed(client: TestClient) -> None:
+    payload = golden("R4_rate_limit")
+    payload["traces"][0]["trace_id"] = "g-r4-bad-faults"
+    payload["traces"][0]["spans"][0]["attributes"]["faults"] = "nao_existe"
+    created = import_payload(client, payload)
+    response = client.post(f"/incidents/{created['incident_id']}/replay", headers=auth("analyst"))
+    assert response.status_code == 409
+    assert response.json()["status"] == "not_replayable"
+
+
+def test_deeply_nested_otlp_array_does_not_recurse_forever() -> None:
+    from failureforensics.ingest.otlp import _any_value
+
+    value: dict = {"stringValue": "x"}
+    for _ in range(50):
+        value = {"arrayValue": {"values": [value]}}
+    assert _any_value(value) is not None

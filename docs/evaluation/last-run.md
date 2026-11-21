@@ -4,8 +4,8 @@ Gerado automaticamente por `python -m failureforensics eval`. Não editar à mã
 
 ## Metadados
 
-- Data (UTC): 2026-11-21T06:28:21+00:00
-- Commit: `82f99e5` (árvore de trabalho com alterações)
+- Data (UTC): 2026-11-21T06:38:34+00:00
+- Commit: `f16c89c` (árvore de trabalho com alterações)
 - Versão das regras: 1.0.0
 - Labels: `datasets/faults/labels.json`
 - Cenários: 16
@@ -63,8 +63,8 @@ Gerado automaticamente por `python -m failureforensics eval`. Não editar à mã
 
 Medidos em tarefas controladas de laboratório (importação + detecção em SQLite local). Não representam MTTR nem latência de produção.
 
-- Mediana por caso: 37.157 ms
-- Total: 663.464 ms
+- Mediana por caso: 156.192 ms
+- Total: 3496.269 ms
 
 ## Limitações
 

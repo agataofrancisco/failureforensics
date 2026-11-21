@@ -83,7 +83,21 @@ def run_replay(
         return ReplayOutcome(replay_id, "not_replayable", reason, False, None, 0, ())
 
     question = str(root.attr("replay_input"))
-    result = runner(question, _faults_text(source_trace), sandbox=True)
+    try:
+        result = runner(question, _faults_text(source_trace), sandbox=True)
+    except ValueError as exc:  # falhas inválidas gravadas no trace: recusar, não rebentar
+        reason = f"input de replay inválido para o alvo: {exc}"[:256]
+        _save(
+            session,
+            replay_id,
+            incident_id,
+            source_trace.trace_id,
+            None,
+            "not_replayable",
+            reason,
+            False,
+        )
+        return ReplayOutcome(replay_id, "not_replayable", reason, False, None, 0, ())
     imported = import_payload(session, result.trace, source="replay", semantic_map=semantic_map)
     new_trace_id = imported[0].trace_id
     replay_view = load_trace(session, new_trace_id)

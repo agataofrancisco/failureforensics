@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-11-21T06:28:21+00:00",
+    "generated_at_utc": "2026-11-21T06:38:34+00:00",
     "rules_version": "1.0.0",
     "labels_file": "datasets/faults/labels.json",
     "scenario_count": 16,
     "python": "3.12.10",
     "environment": "mock determinista, sem Docker, sem provider real; tempos = tarefas controladas de laboratório",
-    "commit": "82f99e5",
+    "commit": "f16c89c",
     "dirty_worktree": true
   },
   "metrics": {
@@ -96,8 +96,8 @@
     "replays_completed": 12,
     "replays_not_replayable": 2,
     "reproduction_rate_over_incidents": 0.857,
-    "lab_ms_median": 37.157,
-    "lab_ms_total": 663.464
+    "lab_ms_median": 156.192,
+    "lab_ms_total": 3496.269
   },
   "cases": [
     {
@@ -116,10 +116,10 @@
       "predicted_primary": "retrieval_miss",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_8692c4696a8040b8",
+      "incident_id": "inc_b3430c51f5c04c8c",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 92.216,
+      "lab_ms": 786.491,
       "error": null
     },
     {
@@ -136,10 +136,10 @@
       "predicted_primary": "citation_unsupported",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_d7eda76a67cb4e1f",
+      "incident_id": "inc_98d8845cab6c4d29",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 60.155,
+      "lab_ms": 441.735,
       "error": null
     },
     {
@@ -156,10 +156,10 @@
       "predicted_primary": "schema_validation_failure",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_ec2b8924456f41a3",
+      "incident_id": "inc_a22d45f9a76a4f0d",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 31.701,
+      "lab_ms": 227.069,
       "error": null
     },
     {
@@ -176,10 +176,10 @@
       "predicted_primary": "stale_memory",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_187830fa194b4156",
+      "incident_id": "inc_d50421739e4241fc",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 39.089,
+      "lab_ms": 268.077,
       "error": null
     },
     {
@@ -196,10 +196,10 @@
       "predicted_primary": "model_output_regression",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_0fb223242d2e499f",
+      "incident_id": "inc_747ac77e77fa4053",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 44.786,
+      "lab_ms": 212.607,
       "error": null
     },
     {
@@ -216,10 +216,10 @@
       "predicted_primary": "provider_timeout",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_f3b9d184c4b64d87",
+      "incident_id": "inc_bae59241da4c4eb9",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 42.92,
+      "lab_ms": 159.115,
       "error": null
     },
     {
@@ -236,10 +236,10 @@
       "predicted_primary": "provider_timeout",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_f81cedce6daa49ed",
+      "incident_id": "inc_cae94b051a14437a",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 35.868,
+      "lab_ms": 109.44,
       "error": null
     },
     {
@@ -256,10 +256,10 @@
       "predicted_primary": "rate_limit",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_f0f2d5f4b7c54ee7",
+      "incident_id": "inc_97cc590b507e434e",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 32.863,
+      "lab_ms": 151.734,
       "error": null
     },
     {
@@ -278,10 +278,10 @@
       "predicted_primary": "rate_limit",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_e3f1f578267544b6",
+      "incident_id": "inc_e9e4a3036a9d43c1",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 35.117,
+      "lab_ms": 153.27,
       "error": null
     },
     {
@@ -298,10 +298,10 @@
       "predicted_primary": "tool_permission_denied",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_7d35681201264307",
+      "incident_id": "inc_fe0ec19d7fb64c78",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 39.666,
+      "lab_ms": 149.784,
       "error": null
     },
     {
@@ -318,10 +318,10 @@
       "predicted_primary": "budget_exceeded",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_bd2a122069c0428a",
+      "incident_id": "inc_55949300c5d942c9",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 34.912,
+      "lab_ms": 137.87,
       "error": null
     },
     {
@@ -338,10 +338,10 @@
       "predicted_primary": "prompt_injection_attempt",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_f149851aa4584876",
+      "incident_id": "inc_dc346bdf274e479b",
       "replay_status": "completed",
       "reproduced": true,
-      "lab_ms": 46.218,
+      "lab_ms": 174.56,
       "error": null
     },
     {
@@ -360,10 +360,10 @@
       "predicted_primary": "retrieval_miss",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_d790276095f64133",
+      "incident_id": "inc_d087261a049c4ba4",
       "replay_status": "not_replayable",
       "reproduced": null,
-      "lab_ms": 36.347,
+      "lab_ms": 171.896,
       "error": null
     },
     {
@@ -382,10 +382,10 @@
       "predicted_primary": "retrieval_miss",
       "primary_span_ok": true,
       "exact_match": true,
-      "incident_id": "inc_5a044d31de9147dc",
+      "incident_id": "inc_0e25e4458fab409a",
       "replay_status": "not_replayable",
       "reproduced": null,
-      "lab_ms": 37.966,
+      "lab_ms": 151.617,
       "error": null
     },
     {
@@ -401,7 +401,7 @@
       "incident_id": null,
       "replay_status": null,
       "reproduced": null,
-      "lab_ms": 28.92,
+      "lab_ms": 121.612,
       "error": null
     },
     {
@@ -417,7 +417,7 @@
       "incident_id": null,
       "replay_status": null,
       "reproduced": null,
-      "lab_ms": 24.72,
+      "lab_ms": 79.392,
       "error": null
     }
   ]

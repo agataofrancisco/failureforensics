@@ -184,8 +184,11 @@ def _attributes_to_dict(value: Any, where: str, errors: list[str]) -> dict[str, 
     return result
 
 
-def _any_value(value: Any) -> Any:
-    if not isinstance(value, Mapping):
+MAX_ARRAY_DEPTH = 4
+
+
+def _any_value(value: Any, depth: int = 0) -> Any:
+    if not isinstance(value, Mapping) or depth > MAX_ARRAY_DEPTH:
         return None
     if "stringValue" in value:
         return str(value["stringValue"])
@@ -204,5 +207,5 @@ def _any_value(value: Any) -> Any:
     if isinstance(value.get("arrayValue"), Mapping):
         items = value["arrayValue"].get("values", [])
         if isinstance(items, list):
-            return [_any_value(v) for v in items]
+            return [_any_value(v, depth + 1) for v in items]
     return None
