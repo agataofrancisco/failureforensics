@@ -28,7 +28,7 @@
 - [x] 3.1 Implementar os incidentes, as versões, os filtros, o feedback e `GET /metrics`; verificar com testes de filtro e falso positivo
 - [x] 3.2 Implementar o replay em sandbox (stubs mutáveis, mock por omissão, `not_replayable`); verificar com testes
 - [x] 3.3 Implementar o relatório Markdown e a comparação bom vs mau; verificar com o snapshot de um relatório
-- [ ] 3.4 Implementar as vistas do painel (lista, árvore de spans, lado a lado, exportar); verificar no browser
+- [x] 3.4 Implementar as vistas do painel (lista, árvore de spans, lado a lado, exportar); verificar no browser
 - [x] 3.5 Escrever `docs/learn/07-replay-seguro.md`; verificar com o teste de stub
 
 ## 4. Avaliação
