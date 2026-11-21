@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from failureforensics.model import TraceView
+from failureforensics.model import TraceView, order_key
 from failureforensics.rules.base import RULESET_VERSION, Finding, severity_for
 
 ROUTING_KINDS = ("route", "fallback")
@@ -40,6 +40,4 @@ def causal_chain(view: TraceView, findings: list[Finding]) -> list[str]:
     """Spans relevantes por ordem temporal: achados e passos de encaminhamento (route/fallback)."""
     wanted = {f.span.span_id for f in findings}
     chain = [s for s in view.spans if s.span_id in wanted or s.kind in ROUTING_KINDS]
-    return [
-        s.span_id for s in sorted(chain, key=lambda s: (s.start_ns, s.end_ns, s.depth, s.span_id))
-    ]
+    return [s.span_id for s in sorted(chain, key=order_key)]

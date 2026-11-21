@@ -47,9 +47,9 @@ class TraceRecorder(SpanExporter):
         with self._lock:
             spans = list(self._spans)
         by_service: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for span in spans:
+        for sequence, span in enumerate(spans):
             service = str(span.resource.attributes.get("service.name", "unknown"))
-            by_service[service].append(encode_span(span))
+            by_service[service].append(encode_span(span, sequence))
         return {
             "resourceSpans": [
                 {
@@ -68,13 +68,15 @@ class TraceRecorder(SpanExporter):
         return path
 
 
-def encode_span(span: ReadableSpan) -> dict[str, Any]:
+def encode_span(span: ReadableSpan, sequence: int = 0) -> dict[str, Any]:
     ctx = span.get_span_context()
     if ctx is None:  # pragma: no cover - SDK sempre define contexto em spans terminados
         raise ValueError("span sem contexto")
     name, _ = redact_text(span.name)
     message, _ = redact_text(span.status.description or "")
     attrs, _ = redact_attributes(dict(span.attributes or {}))
+    # Ordem de fim no processo: desempata spans com o mesmo instante (ver model.order_key).
+    attrs["ff.seq"] = sequence
     encoded: dict[str, Any] = {
         "traceId": format_trace_id(ctx.trace_id),
         "spanId": format_span_id(ctx.span_id),

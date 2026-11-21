@@ -5,7 +5,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from failureforensics.model import Span, TraceView
+from failureforensics.model import Span, TraceView, order_key
 from failureforensics.models import SpanRow, TraceRow
 
 
@@ -56,12 +56,8 @@ def load_trace(session: Session, trace_id: str) -> TraceView | None:
     row = session.get(TraceRow, trace_id)
     if row is None:
         return None
-    rows = session.scalars(
-        select(SpanRow)
-        .where(SpanRow.trace_id == trace_id)
-        .order_by(SpanRow.start_ns, SpanRow.span_id)
-    ).all()
-    spans = tuple(_to_span(r) for r in rows)
+    rows = session.scalars(select(SpanRow).where(SpanRow.trace_id == trace_id)).all()
+    spans = tuple(sorted((_to_span(r) for r in rows), key=order_key))
     return TraceView(
         trace_id=row.trace_id,
         service=row.service,

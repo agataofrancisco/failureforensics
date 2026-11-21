@@ -73,6 +73,17 @@ class TraceView:
         return roots[0] if roots else None
 
 
+SEQ_ATTR = "ff.seq"
+_NO_SEQ = 1 << 62
+
+
+def order_key(span: Span) -> tuple[int, int, int, str]:
+    """Ordem temporal estável: início, fim, sequência de emissão (ff.seq) e, por fim, id."""
+    seq = span.attributes.get(SEQ_ATTR)
+    seq_value = seq if isinstance(seq, int) and not isinstance(seq, bool) else _NO_SEQ
+    return (span.start_ns, span.end_ns, seq_value, span.span_id)
+
+
 def build_trace(
     trace_id: str,
     spans: Iterable[Span],
@@ -86,7 +97,7 @@ def build_trace(
     """
     # Ordem temporal; desempate pelo fim. Um route de duração zero fica antes do
     # irmão que começa no mesmo instante (ver docs/learn/06-falhas-aninhadas.md).
-    items = sorted(spans, key=lambda s: (s.start_ns, s.end_ns, s.span_id))
+    items = sorted(spans, key=order_key)
     ids = {s.span_id for s in items}
     parents: dict[str, str | None] = {}
     orphan_ids: set[str] = set()

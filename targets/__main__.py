@@ -9,13 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-from targets import miniagent, minigateway, minirag
-
-TARGETS = {
-    "minirag": minirag.app.run,
-    "miniagent": miniagent.app.run,
-    "minigateway": minigateway.app.run,
-}
+from targets import TARGETS
 
 
 def main(argv: list[str] | None = None) -> int:

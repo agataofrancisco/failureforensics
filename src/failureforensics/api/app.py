@@ -41,7 +41,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             conn.execute(text("SELECT 1"))
         return {"status": "ok", "version": __version__}
 
+    from failureforensics.api.routes_incidents import router as incidents_router
+
     app.include_router(traces_router)
+    app.include_router(incidents_router)
     return app
 
 
