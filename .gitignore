@@ -34,3 +34,4 @@ reports/out/
 Thumbs.db
 .idea/
 .vscode/
+.orchestrate/
