@@ -65,7 +65,7 @@ flowchart LR
 ## Tech stack
 
 Python 3.12 · FastAPI · OpenTelemetry · SQLAlchemy · Pydantic v2 · React + Vite · pytest · Ruff ·
-Docker Compose (with an OTel Collector and Phoenix) · GitHub Actions
+Docker Compose (with an OTel Collector and Phoenix)
 
 ## Run it locally
 
