@@ -58,7 +58,7 @@ Registados porque são mais informativos do que um percurso limpo:
 
 ## Pendências (não concluídas)
 
-- **Docker não testado.** `Dockerfile`, `docker-compose.yml` e o collector ficaram sem build nem arranque. As tags de imagem do compose estão por fixar.
+- **Docker verificado em 2026-11-27** (api, collector OTel e Phoenix arrancam; `/health` 200). As tags `latest` do compose continuam por fixar.
 - **UI não verificada no browser.** O frontend compila (`npm run build`), mas o fluxo completo (lista, detalhe, feedback, replay) não foi exercido num browser com dados. A tarefa 3.4 continua por marcar.
 - **Revisão de segurança independente.** A revisão feita foi do próprio autor; a tarefa 5.4 pede revisão independente. O resultado da revisão feita está em `docs/architecture.md`.
 - **Integrações** com GroundVault, AgentStation e ModelMesh: fora do âmbito desta change, listadas como seguimento no `tasks.md`.
@@ -68,5 +68,5 @@ Registados porque são mais informativos do que um percurso limpo:
 
 1. Escrever um conjunto de cenários novos por outra pessoa, antes de tocar nas regras, e medir de novo.
 2. Verificar a UI no browser com a API e dados de avaliação.
-3. Construir e arrancar a imagem Docker com a versão fixada do collector e do Phoenix.
+3. Fixar as versões das imagens do collector e do Phoenix no compose.
 4. Ligar pelo menos um sistema real instrumentado para testar convenções de atributos que não escrevemos.

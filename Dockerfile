@@ -1,4 +1,4 @@
-# Imagem da API. NÃO TESTADA LOCALMENTE (sem Docker neste ambiente).
+# Imagem da API. Verificada com Docker em 2026-11-27.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

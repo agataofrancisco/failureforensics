@@ -1,5 +1,5 @@
 # Compose opcional: API + collector OTel + Phoenix para visualização.
-# NÃO TESTADO LOCALMENTE (sem Docker neste ambiente). As tags de imagem devem ser verificadas antes de uso.
+# Verificado com docker compose em 2026-11-27. As tags `latest` devem ser fixadas antes de uso real.
 services:
   api:
     build: .

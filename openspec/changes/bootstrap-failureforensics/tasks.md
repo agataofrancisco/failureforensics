@@ -40,7 +40,7 @@
 
 ## 5. Entrega
 
-- [x] 5.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow — Pendente: docker build/compose up não executado (Docker daemon indisponível)
+- [x] 5.1 Dockerfile, `docker-compose.yml` (marcado como não testado localmente) e CI (Ruff, pytest, experiência em mock, build do frontend); verificar a validade do workflow (2026-11-27: `docker compose up --build` OK: api `/health` 200, Phoenix 200, collector OTel a correr)
 - [x] 5.2 `README.md`, `docs/architecture.md`, `docs/decisions.md` e `docs/case-study.md`; verificar que os comandos correm
 - [x] 5.3 `docs/learn/09-perguntas-de-entrevista.md` (≥25); verificar a consistência com o código
 - [x] 5.4 Revisão de segurança independente (redacção, replay sem efeitos, referências do LLM, exposição de traces); verificar que os achados estão resolvidos ou documentados

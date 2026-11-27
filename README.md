@@ -81,8 +81,10 @@ python -m failureforensics eval                   # fault-injection evaluation
 cd frontend && npm ci && npm run dev              # UI
 ```
 
-**Docker:** the compose file refuses to start without role tokens. Set `FF_TOKEN_ADMIN`,
-`FF_TOKEN_ANALYST` and `FF_TOKEN_VIEWER` in your shell, then run `docker compose up --build`.
+**Docker** (API, OpenTelemetry Collector and Phoenix). Verified on 2026-11-27: API `/health`
+returns 200 and the Phoenix UI is served on port 6006. The compose file refuses to start without
+role tokens, so set `FF_TOKEN_ADMIN`, `FF_TOKEN_ANALYST` and `FF_TOKEN_VIEWER` in your shell, then
+run `docker compose up --build`.
 
 ## API (excerpt)
 
